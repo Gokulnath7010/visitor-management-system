@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+
+<h2>Visitor Details</h2>
+
+<p>Name: {{ visitor.user.username }}</p>
+
+<p>Email: {{ visitor.user.email }}</p>
+
+<p>Phone: {{ visitor.phone }}</p>
+
+<p>Address: {{ visitor.address }}</p>
+
+{% if visitor.id_proof %}
+<img
+src="{{ visitor.id_proof.url }}"
+width="250">
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'create_profile' %}">
+Edit Profile
+</a>
+
+</body>
+</html>

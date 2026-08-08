@@ -1,0 +1,22 @@
+VISITOR MANAGEMENT SYSTEM - REACT FRONTEND
+
+1. Backend:
+   - Apply backend_api_patch/README.md.
+   - Install backend_api_patch/requirements-api.txt.
+   - Add the API app/settings/url changes.
+   - Run: python manage.py migrate
+   - Run: python manage.py runserver
+
+2. Frontend:
+   cd frontend
+   copy .env.example .env
+   npm install
+   npm run dev
+
+3. Open:
+   http://localhost:5173
+
+Important:
+- Your original backend is Django template-based, not REST API-based.
+- The supplied API patch is therefore required for React to communicate with it.
+- The existing database and Django models are reused; the patch does not replace them.
