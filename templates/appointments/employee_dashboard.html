@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+</head>
+<body>
+
+<h2>Appointment Requests</h2>
+
+<table border="1">
+
+<tr>
+    <th>Visitor</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Purpose</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for a in appointments %}
+
+<tr>
+
+<td>{{ a.visitor.user.username }}</td>
+
+<td>{{ a.visit_date }}</td>
+
+<td>{{ a.visit_time }}</td>
+
+<td>{{ a.purpose }}</td>
+
+<td>{{ a.status }}</td>
+
+<td>
+
+<a href="{% url 'approve_appointment' a.id %}">
+Approve
+</a>
+
+|
+
+<a href="{% url 'reject_appointment' a.id %}">
+Reject
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

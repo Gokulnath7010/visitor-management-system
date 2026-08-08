@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visitor Pass</title>
+</head>
+<body>
+
+<h2>Visitor Pass</h2>
+
+{% if pass_obj %}
+
+<p>
+Appointment ID:
+{{ pass_obj.appointment.id }}
+</p>
+
+<img
+src="{{ pass_obj.qr_code.url }}"
+width="300">
+
+{% else %}
+
+<p>No Pass Available</p>
+
+{% endif %}
+
+</body>
+</html>

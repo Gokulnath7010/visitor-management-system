@@ -1,0 +1,35 @@
+<h2>Reception Dashboard</h2>
+
+<table border="1">
+
+<tr>
+    <th>Visitor</th>
+    <th>Appointment</th>
+    <th>Action</th>
+</tr>
+
+{% for p in approved_passes %}
+
+<tr>
+
+<td>
+{{ p.appointment.visitor.user.username }}
+</td>
+
+<td>
+{{ p.appointment.id }}
+</td>
+
+<td>
+
+<a href="{% url 'check_in' p.id %}">
+Check In
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>

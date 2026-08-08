@@ -1,0 +1,49 @@
+<h2>Visit Logs</h2>
+
+<table border="1">
+
+<tr>
+    <th>Visitor</th>
+    <th>Check In</th>
+    <th>Check Out</th>
+    <th>Duration</th>
+    <th>Action</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+<td>
+{{ log.visitor.user.username }}
+</td>
+
+<td>
+{{ log.check_in }}
+</td>
+
+<td>
+{{ log.check_out }}
+</td>
+
+<td>
+{{ log.duration }}
+</td>
+
+<td>
+
+{% if not log.check_out %}
+
+<a href="{% url 'check_out' log.id %}">
+Check Out
+</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
